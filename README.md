@@ -1,13 +1,22 @@
 # SwipeMute
 
-Android app that mutes your microphone in meetings (Google Meet, Teams and others) with a gesture on your Bluetooth headset, such as a volume swipe on the earbuds. Work in progress; licensed under GPL-3.0-or-later.
+Android app that mutes your microphone in meetings when you swipe the volume down on your Bluetooth earbuds, and unmutes it when you swipe up. Work in progress; licensed under GPL-3.0-or-later.
 
 ## How a swipe mutes you
 
-A swipe down on the earbuds during a call mutes you, a swipe up unmutes you, and tapping the floating bubble switches between the two. SwipeMute has two ways to mute:
+A swipe down on the earbuds during a call mutes you, a swipe up unmutes you, and tapping the floating bubble switches between the two. SwipeMute mutes you in one of two ways.
 
-- The meeting app's own microphone button (Google Meet and Microsoft Teams, in English), pressed through SwipeMute's accessibility service. The others in the meeting see you as muted. This works only while the button is on screen: the meeting is in front, the phone is unlocked and the meeting shows its controls.
-- The phone's system microphone mute, used in every other case. Nobody hears you, but the meeting app does not know: it keeps showing you as unmuted to the others.
+### In-app mute: supported meeting apps only
+
+SwipeMute presses the meeting app's own microphone button through its accessibility service, as if you had tapped it. The meeting app shows you as muted, to you and to everyone else in the meeting.
+
+- Supported apps: Google Meet and Microsoft Teams, in English.
+- The button must be on screen: the meeting is in front, the phone is unlocked and the meeting shows its controls.
+- The accessibility service must be turned on (see Setup).
+
+### System mute: every app
+
+When the in-app mute cannot be used, SwipeMute turns on the phone's system microphone mute. This works with any meeting or call app, so nobody hears you. The meeting app does not know about it: it keeps showing you as unmuted, to you and to the others.
 
 Meet hides its controls a few seconds after you last touch the screen, and its microphone button disappears with them. So with the phone lying still during a meeting, the system mute is the normal case. SwipeMute deliberately does not tap the screen on its own to bring the controls back.
 
