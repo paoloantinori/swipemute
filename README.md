@@ -18,6 +18,23 @@ SwipeMute presses the meeting app's own microphone button through its accessibil
 
 When the in-app mute cannot be used, SwipeMute turns on the phone's system microphone mute. This works with any meeting or call app, so nobody hears you. The meeting app does not know about it: it keeps showing you as unmuted, to you and to the others.
 
+| | In-app mute | System mute |
+|---|---|---|
+| Apps | Supported meeting apps only (list below) | Any meeting or call app |
+| The meeting shows you as muted | Yes, to you and to the others | No, it keeps showing you as unmuted |
+| Others hear you | No | No |
+| Needs | Accessibility service on, meeting button on screen | Nothing extra |
+| Used | Whenever the meeting's button can be reached | In every other case |
+
+Supported apps for the in-app mute:
+
+| App | Package | Button labels checked |
+|---|---|---|
+| Google Meet | `com.google.android.apps.tachyon` | English |
+| Microsoft Teams | `com.microsoft.teams` | English |
+
+The list lives in `app/src/main/res/raw/meeting_apps.txt`.
+
 Meet hides its controls a few seconds after you last touch the screen, and its microphone button disappears with them. So with the phone lying still during a meeting, the system mute is the normal case. SwipeMute deliberately does not tap the screen on its own to bring the controls back.
 
 An unmute always lifts every mute SwipeMute set. If the meeting's own mute cannot be reached (phone locked, meeting not on screen), SwipeMute shows a "still muted in the meeting" notification and lifts the mute as soon as the meeting's call screen is back. At the end of a call SwipeMute lifts its own mutes.
