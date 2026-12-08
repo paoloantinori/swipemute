@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icons tint one color, so the slash would merge with the microphone: microphone and arrow only. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M38,37a10,10 0,0 1,20 0v13a10,10 0,0 1,-20 0z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30,50a18,18 0,0 0,36 0M48,68V79M39,79H57M78,35V69M71,62L78,69L85,62" />
+</vector>

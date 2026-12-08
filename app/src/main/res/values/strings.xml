@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SwipeMute</string>
+    <string name="notification_listening">Listening to headset gestures</string>
+    <string name="channel_listener">Listener</string>
+    <string name="mic_muted">Microphone muted</string>
+    <string name="mic_on">Microphone on</string>
+
+    <string name="status_idle">Not listening</string>
+    <string name="status_idle_text">Turn on listening to mute your microphone with a swipe on your earbuds.</string>
+    <string name="status_on_text">Swipe down on an earbud to mute.</string>
+    <string name="status_muted_text">Swipe up on an earbud to unmute.</string>
+    <string name="status_wait_text">Swipes work once a Meet or Teams call starts.</string>
+    <string name="permission_needed">SwipeMute needs the Nearby devices permission to listen. You can grant it in the app settings.</string>
+    <string name="in_call">In a call</string>
+    <string name="no_call">Waiting for a call</string>
+    <string name="listen_title">Listen for gestures</string>
+    <string name="listen_on">Running, with a silent notification</string>
+    <string name="listen_off">Off: swipes only change the volume</string>
+    <string name="how_down">Swipe down on an earbud: mute</string>
+    <string name="how_up">Swipe up: unmute</string>
+    <string name="how_note">Only during Meet, Teams and other internet calls. The mute is lifted when the call ends.</string>
+    <string name="activity_title">Recent activity</string>
+    <string name="activity_all">Show all events</string>
+    <string name="activity_empty">Nothing yet</string>
+
+    <string name="highlight_call_started">Call started</string>
+    <string name="highlight_call_ended">Call ended</string>
+    <string name="highlight_muted">Muted by swipe</string>
+    <string name="highlight_unmuted">Unmuted by swipe</string>
+    <string name="highlight_swipe_failed">The swipe could not change the microphone</string>
+    <string name="highlight_mute_lifted">Mute lifted</string>
+    <string name="highlight_lift_failed">Could not lift the mute</string>
+    <string name="highlight_listening_started">Listening started</string>
+    <string name="highlight_listening_stopped">Listening stopped</string>
+    <string name="highlight_listening_refused">Android refused to start listening</string>
+    <string name="bubble_title">Floating bubble in calls</string>
+    <string name="bubble_on_text">Shows the microphone state over other apps. Tap to switch, hold to open SwipeMute, drag to move.</string>
+    <string name="bubble_off_text">Off: the state shows only in the notification</string>
+    <string name="bubble_needs_permission">Needs the permission to display over other apps: find SwipeMute in the list and turn it on</string>
+    <string name="bubble_grant">Allow display over other apps</string>
+    <string name="highlight_tap_muted">Muted from the bubble</string>
+    <string name="highlight_tap_unmuted">Unmuted from the bubble</string>
+    <string name="highlight_tap_failed">The bubble could not change the microphone</string>
+    <string name="accessibility_label">SwipeMute: meeting mute button</string>
+    <string name="accessibility_description">Lets SwipeMute press the microphone button of Google Meet and Microsoft Teams when you swipe, so the meeting shows you as muted to everyone. SwipeMute looks only at those two apps and reads only the microphone button. It also notices the phone\'s volume keys, so a key press is not taken for a swipe, and ignores every other key. It stores nothing.</string>
+    <string name="button_title">Press the meeting\'s mute button</string>
+    <string name="button_on_text">On: with Meet or Teams on screen and the phone unlocked, a swipe presses their microphone button, so everyone sees you muted. Otherwise the system mute is used.</string>
+    <string name="button_off_text">Off: the microphone is muted by the system, and Meet keeps showing it on</string>
+    <string name="button_open_settings">Open accessibility settings</string>
+    <string name="channel_waiting">Mute still on in the meeting</string>
+    <string name="waiting_title">Still muted in the meeting</string>
+    <string name="waiting_text">The meeting was muted with its own button, which is out of reach now. Go back to the call screen and it unmutes as soon as the button shows. Tapping here opens the meeting app: if it opens on its home screen, return to the call from there. Swipe down on the earbud to stay muted.</string>
+    <string name="highlight_still_muted">Still muted in the meeting: open it to unmute</string>
+    <string name="highlight_unmuted_later">Unmuted when the meeting came back</string>
+    <string name="highlight_via_button">" (meeting button)"</string>
+    <string name="lift_failed_title">Could not unmute the meeting</string>
+    <string name="lift_failed_text">The meeting came back on screen, but its button did not unmute. Unmute it in the meeting.</string>
+    <string name="unreachable_text">The meeting was muted with its own button, which SwipeMute cannot reach now: the accessibility service is off. Unmute it in the meeting.</string>
+    <string name="stopped_text">SwipeMute stopped listening while the meeting was muted with its own button, out of reach. Unmute it in the meeting.</string>
+</resources>

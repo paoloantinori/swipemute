@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_listening">In ascolto dei gesti della cuffia</string>
+    <string name="channel_listener">Ascolto</string>
+    <string name="mic_muted">Microfono muto</string>
+    <string name="mic_on">Microfono attivo</string>
+
+    <string name="status_idle">Non in ascolto</string>
+    <string name="status_idle_text">Attiva l\'ascolto per mutare il microfono con uno scorrimento sugli auricolari.</string>
+    <string name="status_on_text">Scorri verso il basso su un auricolare per mutare.</string>
+    <string name="status_muted_text">Scorri verso l\'alto su un auricolare per riattivare il microfono.</string>
+    <string name="status_wait_text">Gli scorrimenti funzionano quando inizia una chiamata Meet o Teams.</string>
+    <string name="permission_needed">SwipeMute ha bisogno dell\'autorizzazione Dispositivi nelle vicinanze per ascoltare. Puoi concederla nelle impostazioni dell\'app.</string>
+    <string name="in_call">In chiamata</string>
+    <string name="no_call">In attesa di una chiamata</string>
+    <string name="listen_title">Ascolta i gesti</string>
+    <string name="listen_on">Attivo, con una notifica silenziosa</string>
+    <string name="listen_off">Spento: gli scorrimenti cambiano solo il volume</string>
+    <string name="how_down">Scorri giù su un auricolare: muto</string>
+    <string name="how_up">Scorri su: microfono attivo</string>
+    <string name="how_note">Solo nelle chiamate via internet, come Meet e Teams. Il muto si toglie quando la chiamata finisce.</string>
+    <string name="activity_title">Attività recenti</string>
+    <string name="activity_all">Mostra tutti gli eventi</string>
+    <string name="activity_empty">Ancora niente</string>
+
+    <string name="highlight_call_started">Chiamata iniziata</string>
+    <string name="highlight_call_ended">Chiamata finita</string>
+    <string name="highlight_muted">Muto con lo scorrimento</string>
+    <string name="highlight_unmuted">Microfono riattivato con lo scorrimento</string>
+    <string name="highlight_swipe_failed">Lo scorrimento non è riuscito a cambiare il microfono</string>
+    <string name="highlight_mute_lifted">Muto tolto</string>
+    <string name="highlight_lift_failed">Impossibile togliere il muto</string>
+    <string name="highlight_listening_started">Ascolto avviato</string>
+    <string name="highlight_listening_stopped">Ascolto fermato</string>
+    <string name="highlight_listening_refused">Android ha rifiutato di avviare l\'ascolto</string>
+    <string name="bubble_title">Bolla flottante in chiamata</string>
+    <string name="bubble_on_text">Mostra lo stato del microfono sopra le altre app. Tocca per cambiarlo, tieni premuto per aprire SwipeMute, trascina per spostarla.</string>
+    <string name="bubble_off_text">Spenta: lo stato si vede solo nella notifica</string>
+    <string name="bubble_needs_permission">Serve l\'autorizzazione a mostrare sopra le altre app: cerca SwipeMute nell\'elenco e attivala</string>
+    <string name="bubble_grant">Consenti la visualizzazione sopra le altre app</string>
+    <string name="highlight_tap_muted">Muto dalla bolla</string>
+    <string name="highlight_tap_unmuted">Microfono riattivato dalla bolla</string>
+    <string name="highlight_tap_failed">La bolla non è riuscita a cambiare il microfono</string>
+    <string name="accessibility_label">SwipeMute: pulsante muto della riunione</string>
+    <string name="accessibility_description">Permette a SwipeMute di premere il pulsante del microfono di Google Meet e Microsoft Teams quando scorri, così la riunione ti mostra muto a tutti. SwipeMute guarda solo quelle due app e legge solo il pulsante del microfono. Nota anche i tasti del volume del telefono, perché una pressione non sia presa per uno scorrimento, e ignora tutti gli altri tasti. Non salva nulla.</string>
+    <string name="button_title">Premi il pulsante muto della riunione</string>
+    <string name="button_on_text">Attivo: con Meet o Teams a schermo e il telefono sbloccato, lo scorrimento preme il loro pulsante del microfono, così tutti ti vedono muto. Altrimenti si usa il muto di sistema.</string>
+    <string name="button_off_text">Spento: il microfono viene mutato dal sistema, e Meet continua a mostrarlo attivo</string>
+    <string name="button_open_settings">Apri le impostazioni di accessibilità</string>
+    <string name="channel_waiting">Muto ancora attivo nella riunione</string>
+    <string name="waiting_title">Ancora muto nella riunione</string>
+    <string name="waiting_text">La riunione è stata messa in muto con il suo pulsante, che ora non è raggiungibile. Torna alla schermata della chiamata e il microfono si riattiva appena il pulsante compare. Il tocco qui apre l\'app della riunione: se si apre sulla sua pagina iniziale, rientra nella chiamata da lì. Scorri in giù sull\'auricolare per restare muto.</string>
+    <string name="highlight_still_muted">Ancora muto nella riunione: aprila per riattivare</string>
+    <string name="highlight_unmuted_later">Microfono riattivato al ritorno nella riunione</string>
+    <string name="highlight_via_button">" (pulsante della riunione)"</string>
+    <string name="lift_failed_title">Riattivazione nella riunione non riuscita</string>
+    <string name="lift_failed_text">La riunione è tornata a schermo, ma il suo pulsante non ha riattivato il microfono. Riattivalo nella riunione.</string>
+    <string name="unreachable_text">La riunione è stata messa in muto con il suo pulsante, che SwipeMute ora non raggiunge: il servizio di accessibilità è spento. Riattiva il microfono nella riunione.</string>
+    <string name="stopped_text">SwipeMute ha smesso di ascoltare mentre la riunione era in muto con il suo pulsante, fuori portata. Riattiva il microfono nella riunione.</string>
+</resources>
