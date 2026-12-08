@@ -2,6 +2,11 @@
 
 Android app that mutes your microphone in meetings when you swipe the volume down on your Bluetooth earbuds, and unmutes it when you swipe up. Work in progress; licensed under GPL-3.0-or-later.
 
+<p>
+  <img src="docs/screenshots/main.png" width="300" alt="SwipeMute's main screen: the microphone state, waiting for a call, and the switches for listening, the floating bubble and the meeting's mute button">
+  <img src="docs/screenshots/guide.png" width="300" alt="The swipe guide and the recent activity log">
+</p>
+
 ## How a swipe mutes you
 
 A swipe down on the earbuds during a call mutes you, a swipe up unmutes you, and tapping the floating bubble switches between the two. SwipeMute mutes you in one of two ways.
