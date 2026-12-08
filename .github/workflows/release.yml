@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  # The release certificate published in the README; the job refuses to publish an APK signed with any other.
+  CERT_SHA256: 1ae994f3b15d430a71573b2b3555b59c3620d6075a622118bd943030cd29a35d
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tags, to compare versionCode with the previous release.
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      # No cache: the release build must not reuse anything another workflow wrote.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-disabled: true
+      - name: Check the version
+        run: |
+          version() { sed -nE "s/^ *$1 = \"?([^\"]*)\"?$/\1/p"; }
+          name=$(version versionName < app/build.gradle.kts)
+          if [ "$GITHUB_REF_NAME" != "v$name" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $name"
+            exit 1
+          fi
+          code=$(version versionCode < app/build.gradle.kts)
+          if previous=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null); then
+            old=$(git show "$previous:app/build.gradle.kts" | version versionCode)
+            if [ "$code" -le "$old" ]; then
+              echo "::error::versionCode $code is not above $old of $previous"
+              exit 1
+            fi
+          fi
+      - name: Test and build the unsigned APK
+        run: |
+          ./gradlew testDebugUnitTest assembleRelease
+          # The key is loaded only after the build: nothing Gradle downloaded is still running.
+          ./gradlew --stop
+      - name: Sign the APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::The KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          keystore="$RUNNER_TEMP/release.p12"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+          # A PKCS12 keystore: the key has the store's password.
+          "$tools/apksigner" sign --ks "$keystore" --ks-pass env:KEYSTORE_PASSWORD \
+            --out "SwipeMute-$GITHUB_REF_NAME.apk" app/build/outputs/apk/release/app-release-unsigned.apk
+          rm "$keystore"
+          digest=$("$tools/apksigner" verify --print-certs "SwipeMute-$GITHUB_REF_NAME.apk" | sed -nE 's/^Signer #1 certificate SHA-256 digest: //p')
+          if [ "$digest" != "$CERT_SHA256" ]; then
+            echo "::error::Signed with certificate $digest, expected $CERT_SHA256"
+            exit 1
+          fi
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk="SwipeMute-$GITHUB_REF_NAME.apk"
+          sha256sum "$apk" > "$apk.sha256"
+          cp app/build/outputs/mapping/release/mapping.txt "mapping-$GITHUB_REF_NAME.txt"
+          # A draft until every file is up, so a failed upload leaves nothing public.
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "SwipeMute $GITHUB_REF_NAME" --generate-notes \
+            "$apk" "$apk.sha256" "mapping-$GITHUB_REF_NAME.txt" LICENSE THIRD_PARTY_LICENSES.md
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false

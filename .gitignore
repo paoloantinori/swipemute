@@ -7,3 +7,5 @@ local.properties
 .kotlin/
 *.keystore
 *.jks
+*.p12
+*.pfx

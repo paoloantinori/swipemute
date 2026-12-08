@@ -17,6 +17,15 @@ android {
         versionName = "0.1"
     }
 
+    buildTypes {
+        // Built unsigned: the release workflow signs it with apksigner after Gradle has stopped.
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
     buildFeatures {
         compose = true
     }
